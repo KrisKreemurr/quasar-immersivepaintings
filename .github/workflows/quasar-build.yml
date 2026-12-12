@@ -1,10 +1,10 @@
-# Quasar MC: builds the NeoForge 26.3 jar on every push to quasar/26.3.
+# Quasar MC: builds the NeoForge 26.4 jar on every push to quasar/26.4.
 # The pack's update-mods script installs the newest successful run of this workflow.
 name: Quasar build
 
 on:
   push:
-    branches: [ "quasar/26.3" ]
+    branches: [ "quasar/26.4" ]
   workflow_dispatch:
 
 jobs:
@@ -28,6 +28,6 @@ jobs:
       - name: Upload the NeoForge jar
         uses: actions/upload-artifact@v4
         with:
-          name: quasar-immersivepaintings-26.3
+          name: quasar-immersivepaintings-26.4
           path: neoforge/build/libs/*.jar
           if-no-files-found: error

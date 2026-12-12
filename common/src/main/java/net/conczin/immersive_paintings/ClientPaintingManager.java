@@ -9,7 +9,9 @@ import net.conczin.immersive_paintings.registry.Config;
 import net.conczin.immersive_paintings.util.Cache;
 import net.conczin.immersive_paintings.util.ImageManipulations;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureHandle;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 
@@ -55,9 +57,21 @@ public class ClientPaintingManager {
 
     public static void newTexture(Identifier location, BufferedImage data) {
         Minecraft.getInstance().execute(() -> {
+            // 26.4: no DynamicTexture; upload once and hand the texture to the manager through a provider that frees it
+            // again on release()
             NativeImage image = ImageManipulations.bufferedToNative(data);
-            DynamicTexture texture = new DynamicTexture(location::toString, image);
-            Minecraft.getInstance().getTextureManager().register(location, texture);
+            TextureResources texture;
+            try {
+                texture = TextureResources.from2dImage(location::toString, image);
+            } finally {
+                image.close();
+            }
+            Minecraft.getInstance().getTextureManager().registerProvider(location, new ExternalTextureProvider(texture) {
+                @Override
+                public void releaseTexture(TextureHandle handle) {
+                    texture.close();
+                }
+            });
         });
     }
 

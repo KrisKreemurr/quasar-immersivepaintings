@@ -17,10 +17,10 @@ import java.util.function.Consumer;
 
 public class Command {
     private static final LiteralArgumentBuilder<CommandSourceStack> PAINTING_COMMAND = Commands.literal("immersive_paintings")
-        .requires(source -> source.getPlayer() == null ? Permission.COMMAND.hasFallbackLevel(source.permissions()) : Permission.COMMAND.check(source.getPlayer()))
+        .requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS)) // 26.4: only vanilla permission checks (was Permission.COMMAND: node or level 2)
         .then(
             Commands.literal("delete").then(
-                Commands.argument("author", PaintingArgumentType.single())
+                Commands.argument("author", PaintingArgumentType.single()).suggests(PaintingArgumentType.SUGGEST_AUTHORS)
                 .executes(context -> {
                     String author = PaintingArgumentType.getAuthor(context, "author");
 

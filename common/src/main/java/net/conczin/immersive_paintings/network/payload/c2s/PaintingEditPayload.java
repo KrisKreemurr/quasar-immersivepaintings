@@ -102,6 +102,6 @@ public record PaintingEditPayload(UUID entityId, Map<Option, String> options) im
         }
 
         private static final Codec<Option> CODEC = StringRepresentable.fromValues(Option::values);
-        public static final StreamCodec<ByteBuf, Option> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, Option> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, net.minecraft.nbt.NbtAccounter::defaultQuota);
     }
 }

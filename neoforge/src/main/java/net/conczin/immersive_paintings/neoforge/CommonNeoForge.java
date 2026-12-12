@@ -8,8 +8,6 @@ import net.conczin.immersive_paintings.registry.*;
 import net.conczin.immersive_paintings.network.NetworkHandler;
 import net.conczin.immersive_paintings.network.payload.ImmersivePayload;
 import net.conczin.immersive_paintings.resources.PaintingsLoader;
-import net.conczin.immersive_paintings.util.PaintingArgumentType;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -49,8 +47,6 @@ public final class CommonNeoForge {
         Entity.registerSerializers((id, entitySerializer) -> event.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS.key(), id, () -> entitySerializer));
 
         // Commands
-        ArgumentTypeInfos.registerByClass(PaintingArgumentType.class, PaintingArgumentType.INFO);
-        event.register(BuiltInRegistries.COMMAND_ARGUMENT_TYPE.key(), ImmersivePaintings.locate("painting_argument"), () -> PaintingArgumentType.INFO);
     }
 
     @SubscribeEvent

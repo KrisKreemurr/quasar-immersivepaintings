@@ -24,9 +24,17 @@ public final class ClientNeoForge {
         NetworkHandler.Client.registerSender(ClientPacketDistributor::sendToServer);
     }
 
+    // 26.4: entity renderers are a client registry keyed by the entity type's id
     @SubscribeEvent
-    public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        Renderer.register(event::registerEntityRenderer);
+    public static void registerEntityRenderers(net.neoforged.neoforge.registries.RegisterEvent event) {
+        event.register(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, helper ->
+                Renderer.register(new Renderer.Handler() {
+                    @Override
+                    public <T extends net.conczin.immersive_paintings.entity.ImmersivePaintingEntity> void handle(
+                            net.minecraft.world.entity.EntityType<T> type, net.minecraft.client.renderer.entity.EntityRendererProvider<T> factory) {
+                        helper.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type), factory);
+                    }
+                }));
     }
 
     @SubscribeEvent

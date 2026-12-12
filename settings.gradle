@@ -22,4 +22,5 @@ plugins {
 
 rootProject.name = 'immersivepaintings'
 includeBuild('build-logic')
-include('common', 'fabric', 'neoforge')
+// Quasar MC: NeoForge only
+include('common', 'neoforge')
